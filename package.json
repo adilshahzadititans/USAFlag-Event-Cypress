@@ -1,0 +1,14 @@
+{
+  "name": "cypress-usaflag-event",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress tests converted from Selenium Java for USA Flag Admin Portal",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.13.0"
+  }
+}

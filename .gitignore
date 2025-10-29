@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+# Note: package-lock.json should be committed for consistency
+
+# Cypress
+cypress/downloads/
+cypress/screenshots/
+cypress/videos/
+
+# Environment variables
+cypress.env.json
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+
