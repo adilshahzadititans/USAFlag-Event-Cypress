@@ -483,6 +483,34 @@ describe('USA Flag Admin - Create Event (Adult Only)', () => {
     cy.get('input[name="addOn.tickets.0.hyperlink"]').clear().type('www.usaflag.com');
     cy.wait(500);
 
+    // Add Merch (before Add Vendor/Sponsor)
+    cy.window().then((win) => {
+      const xp = "//div[contains(@class,'rounded-xl flex flex-col items-center py-8 text-gray')]";
+      const node = win.document
+        .evaluate(xp, win.document, null, win.XPathResult.FIRST_ORDERED_NODE_TYPE, null)
+        .singleNodeValue;
+      if (node) {
+        cy.wrap(node).scrollIntoView().should('be.visible').click({ force: true });
+      } else {
+        cy.get("div[class*='rounded-xl'][class*='flex'][class*='items-center'][class*='py-8'][class*='text-gray']")
+          .first()
+          .scrollIntoView()
+          .should('be.visible')
+          .click({ force: true });
+      }
+    });
+    cy.get('div[role="dialog"]', { timeout: 10000 }).should('be.visible').within(() => {
+      cy.contains(/Add\s*merch/i).should('exist');
+      cy.contains('button[data-slot="button"][type="button"]', /^Add$/i)
+        .scrollIntoView()
+        .click({ force: true });
+      cy.wait(1000);
+      cy.contains('button[data-slot="button"][type="submit"]', /Finalise\s*Merch/i)
+        .scrollIntoView()
+        .click({ force: true });
+    });
+    cy.wait(1500);
+
     // Add Vendor/Sponsor
     cy.get('body').then(($body) => {
       const vendorDiv = $body.find('div[class*="bg-[#EAECF0]"]').filter((i, el) => {
